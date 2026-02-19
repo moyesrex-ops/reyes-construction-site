@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reyes Construction | Regina's Premier General Contractor</title>
+<meta name="description" content="Reyes Construction - Quality residential and commercial construction services in Regina, SK. Bathroom renovations, kitchen remodeling, home improvements. 5-star rated, BBB A+ accredited. Call (306) 994-7144.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== CSS RESET & VARIABLES ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #D4A843;
+  --gold-light: #E8C76A;
+  --gold-dark: #B8912E;
+  --bg-dark: #0D0D0D;
+  --bg-card: #1A1A1A;
+  --bg-card-hover: #222222;
+  --bg-section: #111111;
+  --text-primary: #F5F0E8;
+  --text-secondary: #A0978A;
+  --text-muted: #6B6560;
+  --border: #2A2724;
+  --shadow: rgba(0,0,0,0.4);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+}
+
+[data-theme="light"] {
+  --bg-dark: #FAFAF7;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F5F3EF;
+  --bg-section: #F0EDE6;
+  --text-primary: #1A1612;
+  --text-secondary: #5C554D;
+  --text-muted: #8A8279;
+  --border: #E0DCD5;
+  --shadow: rgba(0,0,0,0.08);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: inherit; }
+ul { list-style: none; }
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ========== NAVIGATION ========== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 0;
+  background: rgba(13,13,13,0.85);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: var(--transition);
+}
+[data-theme="light"] .nav { background: rgba(250,250,247,0.9); }
+.nav.scrolled { border-bottom-color: var(--border); padding: 10px 0; }
+.nav-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand { display: flex; align-items: center; gap: 14px; }
+.nav-logo {
+  width: 44px; height: 44px; background: var(--gold);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 20px; color: #0D0D0D;
+}
+.nav-brand-text h2 { font-family: var(--font-body); font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
+.nav-brand-text span { font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  transition: var(--transition); position: relative; letter-spacing: 0.2px;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--gold); transition: var(--transition); border-radius: 1px;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg-card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); font-size: 18px;
+}
+.theme-toggle:hover { border-color: var(--gold); transform: rotate(20deg); }
+.nav-cta {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: 50px;
+  background: var(--gold); color: #0D0D0D;
+  font-weight: 600; font-size: 14px;
+  transition: var(--transition);
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.nav-cta svg { width: 16px; height: 16px; }
+.mobile-menu-btn { display: none; background: none; padding: 8px; }
+.mobile-menu-btn span {
+  display: block; width: 24px; height: 2px; background: var(--text-primary);
+  margin: 5px 0; transition: var(--transition); border-radius: 2px;
+}
+
+/* ========== HERO ========== */
+.hero {
+  position: relative; min-height: 100vh; display: flex; align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-bg img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(13,13,13,0.92) 0%, rgba(13,13,13,0.6) 50%, rgba(13,13,13,0.3) 100%);
+}
+[data-theme="light"] .hero-bg::after {
+  background: linear-gradient(135deg, rgba(250,250,247,0.95) 0%, rgba(250,250,247,0.7) 50%, rgba(250,250,247,0.3) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2; max-width: 1280px;
+  margin: 0 auto; padding: 120px 32px 80px; width: 100%;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 18px; border-radius: 50px;
+  background: rgba(212,168,67,0.15); border: 1px solid rgba(212,168,67,0.3);
+  color: var(--gold); font-size: 13px; font-weight: 600;
+  margin-bottom: 28px; animation: fadeUp 0.8s ease both;
+  letter-spacing: 0.5px;
+}
+.hero-badge svg { width: 16px; height: 16px; }
+.hero h1 {
+  font-family: var(--font-heading); font-size: clamp(42px, 6vw, 76px);
+  font-weight: 700; line-height: 1.08; max-width: 700px;
+  margin-bottom: 24px; animation: fadeUp 0.8s 0.15s ease both;
+}
+.hero h1 .accent { color: var(--gold); }
+.hero-desc {
+  font-size: 18px; color: var(--text-secondary); max-width: 540px;
+  line-height: 1.7; margin-bottom: 36px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.hero-desc strong { color: var(--text-primary); font-weight: 600; }
+.hero-ctas {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 48px; animation: fadeUp 0.8s 0.45s ease both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px; border-radius: 50px;
+  background: var(--gold); color: #0D0D0D;
+  font-weight: 700; font-size: 16px;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(212,168,67,0.3);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 30px rgba(212,168,67,0.4); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 32px; border-radius: 50px;
+  background: rgba(255,255,255,0.08); color: var(--text-primary);
+  font-weight: 600; font-size: 16px; border: 1px solid var(--border);
+  transition: var(--transition);
+}
+[data-theme="light"] .btn-secondary { background: rgba(0,0,0,0.05); }
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.btn-secondary svg, .btn-primary svg { width: 18px; height: 18px; }
+.hero-trust {
+  display: flex; gap: 36px; animation: fadeUp 0.8s 0.6s ease both;
+}
+.trust-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-secondary); }
+.trust-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(212,168,67,0.12); display: flex; align-items: center; justify-content: center;
+}
+.trust-icon svg { width: 18px; height: 18px; color: var(--gold); }
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--text-muted); font-size: 12px; letter-spacing: 2px;
+  animation: float 2.5s infinite ease-in-out;
+  z-index: 2;
+}
+.hero-scroll svg { width: 20px; height: 20px; }
+
+/* ========== STATS BAR ========== */
+.stats-bar {
+  padding: 50px 0; background: var(--bg-section);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.stats-grid {
+  max-width: 1280px; margin: 0 auto; padding: 0 32px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  text-align: center;
+}
+.stat-item h3 {
+  font-family: var(--font-heading); font-size: 42px; font-weight: 700;
+  color: var(--gold); margin-bottom: 4px;
+}
+.stat-item p { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+
+/* ========== SECTION COMMON ========== */
+.section { padding: 100px 0; }
+.section-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--gold);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-tag::before {
+  content: ''; width: 28px; height: 2px; background: var(--gold); border-radius: 1px;
+}
+.section-title {
+  font-family: var(--font-heading); font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700; line-height: 1.15; margin-bottom: 18px;
+}
+.section-desc { font-size: 17px; color: var(--text-secondary); max-width: 560px; line-height: 1.7; }
+
+/* ========== ABOUT ========== */
+.about { background: var(--bg-dark); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.about-img-wrap { position: relative; }
+.about-img {
+  border-radius: var(--radius-lg); overflow: hidden;
+  aspect-ratio: 4/5; position: relative;
+}
+.about-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-float-card {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--gold); padding: 24px 28px; border-radius: var(--radius);
+  color: #0D0D0D; box-shadow: 0 8px 32px var(--shadow);
+}
+.about-float-card h4 { font-size: 36px; font-weight: 700; line-height: 1; }
+.about-float-card p { font-size: 13px; font-weight: 500; opacity: 0.7; margin-top: 2px; }
+.about-checks { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.about-check {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; color: var(--text-secondary);
+}
+.about-check svg { width: 20px; height: 20px; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+/* ========== SERVICES ========== */
+.services { background: var(--bg-section); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 48px;
+}
+.service-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 32px;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.service-card:hover { border-color: var(--gold); transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--shadow); background: var(--bg-card-hover);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: rgba(212,168,67,0.1); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.service-icon svg { width: 24px; height: 24px; color: var(--gold); }
+.service-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.service-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+/* ========== CTA BANNER ========== */
+.cta-banner {
+  margin-top: 56px; border-radius: var(--radius-lg); overflow: hidden;
+  position: relative; padding: 64px; display: flex; align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+}
+.cta-banner h3 { font-family: var(--font-heading); font-size: 32px; font-weight: 700; color: #0D0D0D; }
+.cta-banner p { font-size: 16px; color: rgba(0,0,0,0.6); margin-top: 8px; max-width: 400px; }
+.cta-banner .btn-dark {
+  padding: 16px 36px; border-radius: 50px; background: #0D0D0D;
+  color: #fff; font-weight: 700; font-size: 16px; transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.cta-banner .btn-dark:hover { background: #222; transform: translateY(-2px); }
+
+/* ========== GALLERY ========== */
+.gallery { background: var(--bg-dark); }
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin-top: 48px;
+}
+.gallery-item {
+  border-radius: var(--radius); overflow: hidden; aspect-ratio: 1;
+  position: relative; cursor: pointer;
+}
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+  opacity: 0; transition: var(--transition);
+}
+.gallery-item:hover::after { opacity: 1; }
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+
+/* ========== REVIEWS ========== */
+.reviews { background: var(--bg-section); }
+.reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+.review-score { display: flex; align-items: center; gap: 16px; }
+.review-score-num { font-family: var(--font-heading); font-size: 56px; font-weight: 700; color: var(--gold); line-height: 1; }
+.review-score-detail .stars { display: flex; gap: 3px; margin-bottom: 4px; }
+.review-score-detail .stars svg { width: 20px; height: 20px; color: var(--gold); fill: var(--gold); }
+.review-score-detail p { font-size: 14px; color: var(--text-secondary); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.review-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  transition: var(--transition); position: relative;
+}
+.review-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 30px var(--shadow); }
+.review-card .stars { display: flex; gap: 2px; margin-bottom: 14px; }
+.review-card .stars svg { width: 16px; height: 16px; color: var(--gold); fill: var(--gold); }
+.review-card blockquote { font-size: 15px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 18px; font-style: italic; }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; color: #0D0D0D;
+}
+.review-author-info h4 { font-size: 14px; font-weight: 600; }
+.review-author-info span { font-size: 12px; color: var(--text-muted); }
+.review-google-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 36px; font-size: 14px; font-weight: 600; color: var(--gold);
+  transition: var(--transition);
+}
+.review-google-link:hover { gap: 12px; }
+
+/* ========== WHY US ========== */
+.why-us { background: var(--bg-dark); }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+.why-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 32px; text-align: center;
+  transition: var(--transition);
+}
+.why-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 40px var(--shadow); }
+.why-icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: rgba(212,168,67,0.1); display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px;
+}
+.why-icon svg { width: 28px; height: 28px; color: var(--gold); }
+.why-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.why-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+/* ========== CONTACT ========== */
+.contact { background: var(--bg-section); }
+.contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; margin-top: 48px; }
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 14px 16px; border-radius: 10px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-primary); font-family: var(--font-body); font-size: 15px;
+  transition: var(--transition); outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,168,67,0.1);
+}
+.form-group textarea { min-height: 120px; resize: vertical; }
+.form-group select { cursor: pointer; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A0978A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.form-submit {
+  padding: 16px 36px; border-radius: 50px; background: var(--gold);
+  color: #0D0D0D; font-weight: 700; font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  transition: var(--transition); border: none; width: 100%;
+}
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 30px rgba(212,168,67,0.3); }
+.contact-sidebar { display: flex; flex-direction: column; gap: 24px; }
+.contact-info-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+}
+.contact-info-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+.contact-info-item {
+  display: flex; gap: 14px; padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.contact-info-item:last-child { border-bottom: none; }
+.contact-info-icon {
+  width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(212,168,67,0.1); display: flex; align-items: center; justify-content: center;
+}
+.contact-info-icon svg { width: 20px; height: 20px; color: var(--gold); }
+.contact-info-text h4 { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+.contact-info-text p { font-size: 15px; font-weight: 500; }
+.contact-info-text a { color: var(--text-primary); transition: var(--transition); }
+.contact-info-text a:hover { color: var(--gold); }
+.contact-map {
+  border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
+  height: 260px;
+}
+.contact-map iframe { width: 100%; height: 100%; border: 0; }
+
+/* ========== FOOTER ========== */
+.footer {
+  padding: 64px 0 32px; background: var(--bg-dark);
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 32px;
+}
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand p { font-size: 14px; color: var(--text-secondary); margin-top: 14px; line-height: 1.7; max-width: 280px; }
+.footer-col h4 { font-size: 14px; font-weight: 700; margin-bottom: 18px; color: var(--text-primary); letter-spacing: 0.3px; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 14px; color: var(--text-secondary); transition: var(--transition);
+  display: flex; align-items: center; gap: 8px;
+}
+.footer-col ul li a:hover { color: var(--gold); transform: translateX(3px); }
+.footer-col ul li a svg { width: 16px; height: 16px; flex-shrink: 0; }
+.footer-bottom {
+  padding-top: 24px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom p { font-size: 13px; color: var(--text-muted); }
+
+/* ========== CHATBOT ========== */
+.chatbot-toggle {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 24px; border-radius: 50px;
+  background: var(--gold); color: #0D0D0D;
+  font-weight: 700; font-size: 15px;
+  box-shadow: 0 8px 32px rgba(212,168,67,0.4);
+  transition: var(--transition);
+  border: none;
+}
+.chatbot-toggle:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 40px rgba(212,168,67,0.5); }
+.chatbot-toggle svg { width: 20px; height: 20px; }
+.chatbot-toggle .online-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: #22C55E;
+  border: 2px solid var(--gold); position: absolute; top: -2px; right: -2px;
+}
+.chatbot-panel {
+  position: fixed; bottom: 100px; right: 28px; z-index: 998;
+  width: 380px; max-height: 520px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: 0 20px 60px var(--shadow);
+  display: none; flex-direction: column;
+  animation: fadeUp 0.3s ease;
+}
+.chatbot-panel.open { display: flex; }
+.chatbot-header {
+  padding: 18px 20px; background: var(--gold);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.chatbot-header-info { display: flex; align-items: center; gap: 12px; }
+.chatbot-header-avatar {
+  width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,0.15);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.chatbot-header-text h4 { font-size: 15px; font-weight: 700; color: #0D0D0D; }
+.chatbot-header-text span { font-size: 12px; color: rgba(0,0,0,0.5); display: flex; align-items: center; gap: 4px; }
+.chatbot-header-text span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
+.chatbot-close { background: none; border: none; font-size: 20px; color: #0D0D0D; padding: 4px; cursor: pointer; }
+.chatbot-messages {
+  flex: 1; overflow-y: auto; padding: 20px; display: flex;
+  flex-direction: column; gap: 14px;
+}
+.chat-msg {
+  max-width: 85%; padding: 12px 16px; border-radius: 14px;
+  font-size: 14px; line-height: 1.6;
+}
+.chat-msg.bot {
+  align-self: flex-start; background: var(--bg-section);
+  border: 1px solid var(--border); border-bottom-left-radius: 4px;
+}
+.chat-msg.user {
+  align-self: flex-end; background: var(--gold); color: #0D0D0D;
+  border-bottom-right-radius: 4px;
+}
+.chatbot-input {
+  padding: 14px 20px; border-top: 1px solid var(--border);
+  display: flex; gap: 10px;
+}
+.chatbot-input input {
+  flex: 1; padding: 10px 14px; border-radius: 50px;
+  background: var(--bg-section); border: 1px solid var(--border);
+  color: var(--text-primary); font-family: var(--font-body); font-size: 14px;
+  outline: none;
+}
+.chatbot-input input:focus { border-color: var(--gold); }
+.chatbot-input button {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gold); border: none; display: flex;
+  align-items: center; justify-content: center; cursor: pointer;
+  transition: var(--transition);
+}
+.chatbot-input button:hover { background: var(--gold-light); }
+.chatbot-input button svg { width: 18px; height: 18px; color: #0D0D0D; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .mobile-menu-btn { display: block; }
+  .hero h1 { font-size: 36px; }
+  .hero-trust { flex-direction: column; gap: 14px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:first-child { grid-column: span 1; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .cta-banner { flex-direction: column; text-align: center; gap: 24px; padding: 40px 28px; }
+  .section { padding: 64px 0; }
+  .chatbot-panel { width: calc(100vw - 32px); right: 16px; bottom: 90px; }
+}
+
+/* ========== MOBILE MENU ========== */
+.mobile-nav {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+  background: var(--bg-dark); padding: 100px 32px 32px;
+  display: none; flex-direction: column; gap: 0;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  display: block; padding: 18px 0; font-size: 24px; font-weight: 600;
+  border-bottom: 1px solid var(--border); color: var(--text-primary);
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--gold); padding-left: 8px; }
+.mobile-nav-close {
+  position: absolute; top: 24px; right: 32px;
+  background: none; border: none; font-size: 32px;
+  color: var(--text-primary); cursor: pointer;
+}
+
+/* ========== FORM SUCCESS ========== */
+.form-success {
+  display: none; text-align: center; padding: 48px 24px;
+}
+.form-success.show { display: block; }
+.form-success svg { width: 64px; height: 64px; color: var(--gold); margin-bottom: 16px; }
+.form-success h3 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+.form-success p { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand">
+      <div class="nav-logo">R</div>
+      <div class="nav-brand-text">
+        <h2>Reyes Construction</h2>
+        <span>EST. 2018 &middot; REGINA, SK</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Our Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <span id="themeIcon">☀️</span>
+      </button>
+      <a href="tel:+13069947144" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (306) 994-7144
+      </a>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobile()">&times;</button>
+  <a href="#home" onclick="toggleMobile()">Home</a>
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#services" onclick="toggleMobile()">Services</a>
+  <a href="#gallery" onclick="toggleMobile()">Our Work</a>
+  <a href="#reviews" onclick="toggleMobile()">Reviews</a>
+  <a href="#contact" onclick="toggleMobile()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=80" alt="Construction site at sunset" loading="eager">
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Perfect 5.0 ★ Rating &middot; 21 Google Reviews
+    </div>
+    <h1><span class="accent">Building</span> Regina's Future, One Project at a Time</h1>
+    <p class="hero-desc">
+      Quality residential &amp; commercial construction. Licensed, insured, and backed by a
+      <strong>BBB A+ accreditation</strong>. Free estimates on every project.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        Get a Free Estimate
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="tel:+13069947144" class="btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (306) 994-7144
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        Licensed &amp; Insured
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+        BBB A+ Accredited
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        Since 2018
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="hero-scroll">
+    SCROLL
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
+  </a>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item reveal"><h3>7+</h3><p>Years in Business</p></div>
+    <div class="stat-item reveal"><h3>5.0</h3><p>Google Rating</p></div>
+    <div class="stat-item reveal"><h3>A+</h3><p>BBB Rating</p></div>
+    <div class="stat-item reveal"><h3>100%</h3><p>Satisfaction Rate</p></div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal-left">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80" alt="Reyes Construction team at work" loading="lazy">
+        </div>
+        <div class="about-float-card">
+          <h4>7+</h4>
+          <p>Years in Business</p>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">Built on Integrity, Driven by Quality</h2>
+        <p class="section-desc" style="margin-bottom:24px;">
+          Founded in 2018 by <strong>Brody Reyes</strong>, Reyes Construction has grown from a one-man operation into one of Regina's most trusted general contractors. Brody personally oversees every project, ensuring the same quality and attention to detail that built the company's perfect 5-star reputation.
+        </p>
+        <p class="section-desc" style="margin-bottom:28px; color: var(--text-secondary);">
+          We believe in honest assessments, fair pricing, and workmanship that exceeds expectations. Whether it's a bathroom renovation or a full home remodel, we treat your home like our own.
+        </p>
+        <div class="about-checks">
+          <div class="about-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            7+ years of trusted experience
+          </div>
+          <div class="about-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            BBB A+ accredited business
+          </div>
+          <div class="about-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Owner on every single project
+          </div>
+          <div class="about-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Licensed, insured &amp; professional
+          </div>
+          <div class="about-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Free, no-obligation estimates
+          </div>
+          <div class="about-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Clean job sites guaranteed
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section services" id="services">
+  <div class="section-inner">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="section-tag" style="justify-content:center;">What We Do</span>
+      <h2 class="section-title">Our Construction Services</h2>
+      <p class="section-desc" style="margin:0 auto;">From minor repairs to complete home renovations, we handle every aspect of residential and commercial construction with unmatched commitment to quality.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><path d="M12 12h.01"/></svg></div>
+        <h3>Bathroom Renovations</h3>
+        <p>Complete bathroom transformations including new tile, flooring, vanities, fixtures, and custom finishes. We create spaces you'll love for years to come.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Kitchen Remodeling</h3>
+        <p>Transform your kitchen with modern layouts, premium countertops, custom cabinetry, and quality craftsmanship that elevates your home's heart.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></div>
+        <h3>Flooring</h3>
+        <p>Expert installation and repair of all flooring types — hardwood, laminate, tile, and vinyl. We even save floors you thought were beyond repair.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+        <h3>Doors &amp; Windows</h3>
+        <p>Professional door and window casing installation, replacements, and upgrades. Improve your home's energy efficiency and curb appeal.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l10-10M16 8l-2.5 2.5"/><path d="M19.5 2L22 4.5 16 10.5 13.5 8z"/><path d="M6 18l-2 2"/></svg></div>
+        <h3>Painting</h3>
+        <p>Interior and exterior painting with meticulous prep work and premium materials. Clean lines, smooth finishes, and lasting color that transforms any space.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>General Contracting</h3>
+        <p>Full-service general contracting for residential and commercial projects. From concept to completion, we manage every detail of your build.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Home Renovations</h3>
+        <p>Complete home renovation services to modernize, upgrade, and reimagine your living spaces. We bring your vision to life with expert craftsmanship.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg></div>
+        <h3>Commercial Build-Outs</h3>
+        <p>Professional commercial construction and renovation services. Office spaces, retail locations, and business facilities built to your specifications.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4c0-1 1-2 2-2h8c1 0 2 1 2 2v18H4z"/><path d="M18 14h2c1 0 2 1 2 2v6h-4"/><path d="M8 6h.01M8 10h.01M8 14h.01M12 6h.01M12 10h.01M12 14h.01"/></svg></div>
+        <h3>Backyard Projects</h3>
+        <p>Decks, fences, pergolas, and outdoor living spaces. Extend your home's footprint with beautiful, functional outdoor construction.</p>
+      </div>
+    </div>
+    <!-- CTA Banner -->
+    <div class="cta-banner reveal">
+      <div>
+        <h3>Ready to Start Your Project?</h3>
+        <p>Get a free, no-obligation estimate. We'll assess your needs and provide honest, transparent pricing.</p>
+      </div>
+      <a href="#contact" class="btn-dark">
+        Request Free Estimate
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section gallery" id="gallery">
+  <div class="section-inner">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="section-tag" style="justify-content:center;">Portfolio</span>
+      <h2 class="section-title">Our Recent Work</h2>
+      <p class="section-desc" style="margin:0 auto;">A glimpse of the quality craftsmanship we deliver on every project across Regina.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80" alt="Modern kitchen renovation" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Bathroom renovation" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1523413363574-c30aa1c2a516?w=600&q=80" alt="Home construction" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1585128903994-9788298932a4?w=600&q=80" alt="Flooring installation" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="Modern living room renovation" loading="lazy"></div>
+      <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Completed exterior project" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section reviews" id="reviews">
+  <div class="section-inner">
+    <div class="reviews-header">
+      <div>
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-desc">Don't just take our word for it — hear from homeowners who trusted Reyes Construction with their biggest investments.</p>
+      </div>
+      <div class="review-score reveal-right">
+        <div class="review-score-num">5.0</div>
+        <div class="review-score-detail">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p>on Google (21 reviews)</p>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote>"They are professional, courteous, and transparent. I strongly recommend Reyes Construction to anyone looking for honest, prompt quality construction service."</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">W</div>
+          <div class="review-author-info">
+            <h4>Western Canada Boxing</h4>
+            <span>9 months ago</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote>"Brody does great work and I wouldn't hesitate to recommend him for any large or small projects. We had him redo our bathroom with new tile and flooring and it turned out really nice."</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">D</div>
+          <div class="review-author-info">
+            <h4>Dana F.</h4>
+            <span>9 months ago</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote>"Highly Recommended! The team was professional, skilled, and attentive to detail. They delivered high-quality results that exceeded my expectations."</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">H</div>
+          <div class="review-author-info">
+            <h4>Howard Wang</h4>
+            <span>10 months ago</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote>"Great experience on our bathroom renovation. Very professional and accommodating throughout the entire process. Would absolutely use them again."</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div class="review-author-info">
+            <h4>Kevin Olson</h4>
+            <span>10 months ago</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <blockquote>"Great service. Professional from start to finish. Highly recommend Reyes Construction to anyone in Regina looking for quality work."</blockquote>
+        <div class="review-author">
+          <div class="review-avatar">B</div>
+          <div class="review-author-info">
+            <h4>Belle N.</h4>
+            <span>10 months ago</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="background: linear-gradient(135deg, rgba(212,168,67,0.08), rgba(212,168,67,0.02)); border-color: rgba(212,168,67,0.2);">
+        <div style="text-align:center; padding: 20px 0;">
+          <div style="font-size:48px; margin-bottom:12px;">⭐</div>
+          <h3 style="font-size:22px; font-weight:700; margin-bottom:8px;">21 Five-Star Reviews</h3>
+          <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">Every single client gave us 5 stars.</p>
+          <a href="https://www.google.com/maps/place/Reyes+Construction/@50.4557727,-104.5544062,17z" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border-radius:50px; background:var(--gold); color:#0D0D0D; font-weight:700; font-size:14px; transition:var(--transition);">
+            View All on Google
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="section why-us">
+  <div class="section-inner">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="section-tag" style="justify-content:center;">Why Choose Us</span>
+      <h2 class="section-title">Why Regina Trusts Reyes</h2>
+      <p class="section-desc" style="margin:0 auto;">When it comes to your home, you need a contractor you can count on. Here's why hundreds of Regina families choose Reyes Construction.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <h3>Perfect 5.0 Rating</h3>
+        <p>21 five-star reviews on Google. Every client satisfied, every project exceptional.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div>
+        <h3>BBB A+ Accredited</h3>
+        <p>Better Business Bureau accredited — committed to the highest ethical business standards.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>7+ Years Experience</h3>
+        <p>Serving Regina since 2018 with growing expertise and a proven track record of excellence.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Owner-Operated</h3>
+        <p>Brody Reyes personally oversees every single project from start to finish.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v4M12 19v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M1 12h4M19 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+        <h3>Free Estimates</h3>
+        <p>No-obligation, honest assessments with transparent upfront pricing every time.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Licensed &amp; Insured</h3>
+        <p>Fully licensed and insured for your complete peace of mind on every job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact" id="contact">
+  <div class="section-inner">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="section-tag" style="justify-content:center;">Get In Touch</span>
+      <h2 class="section-title">Request a Free Estimate</h2>
+      <p class="section-desc" style="margin:0 auto;">Ready to start your project? Fill out the form or give us a call. We'll get back to you within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="(306) 555-1234" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Service Needed *</label>
+            <select required>
+              <option value="">Select a service</option>
+              <option>Bathroom Renovation</option>
+              <option>Kitchen Remodeling</option>
+              <option>Flooring</option>
+              <option>Painting</option>
+              <option>Doors &amp; Windows</option>
+              <option>General Contracting</option>
+              <option>Home Renovation</option>
+              <option>Commercial Build-Out</option>
+              <option>Backyard Project</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Project Details</label>
+            <textarea placeholder="Tell us about your project, timeline, budget range, and any specific requirements..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Request Free Estimate
+          </button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          <h3>Thank You!</h3>
+          <p>Your request has been submitted. Brody will get back to you within 24 hours.</p>
+        </div>
+      </div>
+      <div class="contact-sidebar">
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="contact-info-text">
+              <h4>Phone</h4>
+              <p><a href="tel:+13069947144">(306) 994-7144</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div class="contact-info-text">
+              <h4>Alternate Phone</h4>
+              <p><a href="tel:+13065503961">(306) 550-3961</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="contact-info-text">
+              <h4>Address</h4>
+              <p>136 Nagel Crescent, Regina, SK S4N 1N9</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div class="contact-info-text">
+              <h4>Hours</h4>
+              <p>Mon–Fri: 9:00 AM – 5:00 PM<br>Sat–Sun: By appointment</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+            <div class="contact-info-text">
+              <h4>Instagram</h4>
+              <p><a href="https://instagram.com/reyesconstructionyqr" target="_blank" rel="noopener">@reyesconstructionyqr</a></p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.4!2d-104.5544062!3d50.4557727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x531c1f9306a6dbed%3A0xae13c9eda8f2d665!2sReyes%20Construction!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="nav-logo" style="width:40px; height:40px; font-size:18px;">R</div>
+          <div><strong style="font-size:16px;">Reyes Construction</strong></div>
+        </div>
+        <p>Quality construction carried out with integrity, professionalism, and attention to detail. Serving Regina homes and businesses since 2018.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Our Work</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Bathroom Renovations</a></li>
+          <li><a href="#services">Kitchen Remodeling</a></li>
+          <li><a href="#services">Flooring</a></li>
+          <li><a href="#services">Painting</a></li>
+          <li><a href="#services">General Contracting</a></li>
+          <li><a href="#services">Home Renovations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+13069947144"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> (306) 994-7144</a></li>
+          <li><a href="tel:+13065503961"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> (306) 550-3961</a></li>
+          <li><a href="https://instagram.com/reyesconstructionyqr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> Instagram</a></li>
+          <li style="display:flex; align-items:flex-start; gap:8px; color:var(--text-secondary); font-size:14px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            136 Nagel Crescent, Regina, SK S4N 1N9
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Reyes Construction. All rights reserved.</p>
+      <p style="display:flex; align-items:center; gap:6px;">Made with <span style="color:#E25555;">&#9829;</span> in Regina, SK</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CHATBOT ===== -->
+<button class="chatbot-toggle" onclick="toggleChat()" id="chatToggle">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  Ask Brody
+  <span class="online-dot"></span>
+</button>
+
+<div class="chatbot-panel" id="chatPanel">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-header-avatar">🏗️</div>
+      <div class="chatbot-header-text">
+        <h4>Brody's Assistant</h4>
+        <span>Online now</span>
+      </div>
+    </div>
+    <button class="chatbot-close" onclick="toggleChat()">&times;</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">Hey there! 👋 I'm Reyes Construction's virtual assistant. I can help you with project estimates, scheduling, or answer questions about our services. What can I help you with today?</div>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" placeholder="Type your message..." id="chatInput" onkeypress="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// ===== THEME TOGGLE =====
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', next);
+}
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  });
+}
+
+// ===== NAV SCROLL =====
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== ACTIVE NAV LINK =====
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 100;
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (link) {
+      link.classList.toggle('active', scrollY >= top && scrollY < top + height);
+    }
+  });
+});
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ===== MOBILE MENU =====
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mobileNav').classList.contains('open') ? 'hidden' : '';
+}
+
+// ===== FORM SUBMIT =====
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  const success = document.getElementById('formSuccess');
+  success.classList.add('show');
+}
+
+// ===== CHATBOT =====
+function toggleChat() {
+  document.getElementById('chatPanel').classList.toggle('open');
+}
+
+const botResponses = {
+  'estimate': "I'd be happy to help with an estimate! For the most accurate quote, Brody likes to see the space in person. You can call us at (306) 994-7144 or fill out the contact form above and we'll get back to you within 24 hours.",
+  'price': "Our pricing is transparent and competitive. Every project is unique, so we provide free in-person estimates. No obligation, no pressure. Call (306) 994-7144 to schedule yours!",
+  'bathroom': "Bathroom renovations are one of our specialties! We handle everything — tile, flooring, vanities, fixtures, plumbing coordination. Brody personally oversees every bathroom project. Want to schedule a free estimate?",
+  'kitchen': "We love kitchen projects! From full remodels to cabinet refacing, countertop upgrades, and layout changes. Let us know your vision and we'll make it happen. Call (306) 994-7144!",
+  'how long': "Timeline depends on the project scope. A bathroom reno typically takes 1-2 weeks, kitchen 2-4 weeks. Brody will give you an accurate timeline during your free estimate.",
+  'hours': "We're open Monday through Friday, 9 AM to 5 PM. Weekends by appointment. Call us at (306) 994-7144 or fill out the contact form anytime!",
+  'default': "Thanks for reaching out! For specific questions about your project, the best thing to do is call Brody directly at (306) 994-7144 or fill out the contact form above. He'll get back to you within 24 hours with a personalized response. Is there anything else I can help with?"
+};
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const messages = document.getElementById('chatMessages');
+  messages.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+  input.value = '';
+
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    let response = botResponses.default;
+    for (const [key, val] of Object.entries(botResponses)) {
+      if (key !== 'default' && lower.includes(key)) {
+        response = val;
+        break;
+      }
+    }
+    messages.innerHTML += `<div class="chat-msg bot">${response}</div>`;
+    messages.scrollTop = messages.scrollHeight;
+  }, 800);
+
+  messages.scrollTop = messages.scrollHeight;
+}
+
+// ===== COUNTER ANIMATION =====
+function animateCounters() {
+  document.querySelectorAll('.stat-item h3').forEach(el => {
+    const text = el.textContent;
+    const num = parseFloat(text);
+    if (isNaN(num)) return;
+    const suffix = text.replace(String(num), '');
+    let current = 0;
+    const step = num / 40;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= num) { current = num; clearInterval(timer); }
+      el.textContent = (num % 1 === 0 ? Math.floor(current) : current.toFixed(1)) + suffix;
+    }, 30);
+  });
+}
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { animateCounters(); statsObserver.disconnect(); }
+  });
+}, { threshold: 0.3 });
+document.querySelector('.stats-bar') && statsObserver.observe(document.querySelector('.stats-bar'));
+</script>
+</body>
+</html>
