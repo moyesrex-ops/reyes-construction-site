@@ -1276,15 +1276,77 @@ function toggleChat() {
   document.getElementById('chatPanel').classList.toggle('open');
 }
 
-const botResponses = {
-  'estimate': "I'd be happy to help with an estimate! For the most accurate quote, Brody likes to see the space in person. You can call us at (306) 994-7144 or fill out the contact form above and we'll get back to you within 24 hours.",
-  'price': "Our pricing is transparent and competitive. Every project is unique, so we provide free in-person estimates. No obligation, no pressure. Call (306) 994-7144 to schedule yours!",
-  'bathroom': "Bathroom renovations are one of our specialties! We handle everything — tile, flooring, vanities, fixtures, plumbing coordination. Brody personally oversees every bathroom project. Want to schedule a free estimate?",
-  'kitchen': "We love kitchen projects! From full remodels to cabinet refacing, countertop upgrades, and layout changes. Let us know your vision and we'll make it happen. Call (306) 994-7144!",
-  'how long': "Timeline depends on the project scope. A bathroom reno typically takes 1-2 weeks, kitchen 2-4 weeks. Brody will give you an accurate timeline during your free estimate.",
-  'hours': "We're open Monday through Friday, 9 AM to 5 PM. Weekends by appointment. Call us at (306) 994-7144 or fill out the contact form anytime!",
-  'default': "Thanks for reaching out! For specific questions about your project, the best thing to do is call Brody directly at (306) 994-7144 or fill out the contact form above. He'll get back to you within 24 hours with a personalized response. Is there anything else I can help with?"
-};
+// Smart pattern-matching chatbot with personality
+const chatPatterns = [
+  // Greetings & casual
+  { patterns: [/^(hi|hello|hey|howdy|sup|yo|hola|what'?s up)/i],
+    responses: ["Hey there! 😊 How's it going? I'm here if you have any questions about construction, renovations, or just want to chat!", "Hello! Good to hear from you. What's on your mind today?", "Hey! Welcome. Feel free to ask me anything — construction-related or not!"] },
+  { patterns: [/how are you|how('?re| are) (you|u)|how('?s| is) it going/i],
+    responses: ["I'm doing great, thanks for asking! Just here helping folks with their renovation dreams. How about you?", "Doing awesome! Always a good day when someone's thinking about improving their space. How are you doing?", "Can't complain! Living the dream one renovation at a time 😄 What's going on with you?"] },
+  { patterns: [/what('?s| is) your name|who are you|what are you/i],
+    responses: ["I'm the Reyes Construction virtual assistant! You can think of me as your friendly neighbourhood renovation guide. I help answer questions about our services, give general info, or just have a chat. What can I do for you?", "Good question! I'm the digital helper for Reyes Construction. Brody built the company, I just help answer questions when he's busy swinging hammers 🔨"] },
+  { patterns: [/thank|thanks|thx|appreciate/i],
+    responses: ["You're welcome! Happy to help anytime 😊", "No problem at all! Let me know if anything else comes to mind.", "Glad I could help! Don't hesitate to reach out again."] },
+  { patterns: [/bye|goodbye|see ya|later|gotta go|take care/i],
+    responses: ["Take care! Don't hesitate to come back if you have more questions. Have a great day! 👋", "See you later! If you ever need anything construction-related, we're just a message away.", "Goodbye! Wishing you all the best. 😊"] },
+  { patterns: [/good morning/i], responses: ["Good morning! ☀️ Hope you're having a great start to your day. What can I help with?"] },
+  { patterns: [/good (night|evening)/i], responses: ["Good evening! 🌙 Thanks for stopping by. What can I help you with?"] },
+  { patterns: [/lol|haha|😂|funny|😄/i], responses: ["Haha glad I could make you smile! 😄 Anything else on your mind?", "😂 I try! What else can I help with?"] },
+  { patterns: [/you('?re| are) (cool|awesome|great|amazing|nice)/i], responses: ["Aw thanks, you're pretty awesome yourself! 😊 Is there anything I can help you with today?"] },
+  { patterns: [/do you (like|enjoy|love)/i], responses: ["I'm a big fan of well-built things — clean tile work, perfect flooring, a kitchen that just flows. But honestly? I enjoy chatting with people most. What's up?"] },
+
+  // Weather / location / Regina
+  { patterns: [/weather|cold|snow|winter|hot|summer/i],
+    responses: ["Saskatchewan weather is something else, right? That's actually why quality construction matters so much here — your home needs to handle -40°C winters and +35°C summers. Is the weather giving your home trouble?", "Tell me about it! Regina weather keeps us busy. Is there something weather-related going on with your home?"] },
+  { patterns: [/where|location|address|find you|located/i],
+    responses: ["We're based at 136 Nagel Crescent, Regina, SK S4N 1N9. Brody serves the entire Regina area and surrounding communities. Want to swing by or prefer we come to you for a free estimate?"] },
+
+  // Business info
+  { patterns: [/hour|open|close|when|schedule|available/i],
+    responses: ["We're open Monday to Friday, 9 AM to 5 PM. Weekends are available by appointment — just give us a heads up! You can call (306) 994-7144 or fill out the form on this page anytime."] },
+  { patterns: [/who (is|owns)|owner|brody|about/i],
+    responses: ["Brody Reyes is the founder and owner! He started Reyes Construction back in 2018 and personally oversees every project. He's hands-on, honest, and genuinely cares about doing quality work. You'd be working directly with him."] },
+  { patterns: [/phone|call|number|contact|reach/i],
+    responses: ["You can reach us at (306) 994-7144 or (306) 550-3961. If you prefer, scroll down and fill out the contact form — Brody will get back to you within 24 hours!"] },
+  { patterns: [/instagram|social|facebook|ig|insta/i],
+    responses: ["You can find us on Instagram at @reyesconstructionyqr — we post project photos and updates there. Give us a follow! 📸"] },
+  { patterns: [/review|rating|reputation|stars|google/i],
+    responses: ["We're pretty proud of this one — perfect 5.0 stars on Google from 21 reviews! Every single client has given us 5 stars. We're also BBB A+ accredited. You can check out the reviews section on this page or find us on Google."] },
+  { patterns: [/bbb|accredit|better business/i],
+    responses: ["Yes! We're BBB A+ accredited as of 2025. It means we've met their strict standards for trust and ethical business practices. It's something Brody takes seriously."] },
+  { patterns: [/insur|licen|bonded|certified|legit/i],
+    responses: ["Absolutely — we're fully licensed and insured. Your protection is our priority. Brody wouldn't have it any other way."] },
+
+  // Services
+  { patterns: [/estimate|quote|cost|price|how much|afford|budget|expensive|cheap/i],
+    responses: ["Every project is different, so we do free in-person estimates — no obligation, no pressure, no hidden fees. Brody will come out, assess what you need, and give you an honest price. Want to set one up? Call (306) 994-7144 or use the contact form!"] },
+  { patterns: [/bathroom|bath|shower|tub|tile|vanit/i],
+    responses: ["Bathroom renovations are one of our most popular services! We handle everything — tile, flooring, vanities, fixtures, plumbing coordination, the works. Brody personally oversees every bathroom project. What are you thinking of doing with yours?"] },
+  { patterns: [/kitchen|cabinet|counter|countertop|backsplash/i],
+    responses: ["Kitchen renos are where the magic happens! We do full remodels, cabinet refacing, countertop upgrades, new layouts — whatever your vision is. What's your kitchen looking like right now?"] },
+  { patterns: [/floor|hardwood|laminate|vinyl|carpet/i],
+    responses: ["We've got you covered on flooring! Hardwood, laminate, tile, vinyl — installation and repair. Fun fact: we've even saved floors that clients thought were beyond repair. What kind of flooring work are you thinking about?"] },
+  { patterns: [/paint|color|wall/i],
+    responses: ["Interior and exterior painting with proper prep work and premium materials. Clean lines, smooth finishes, lasting color. Want a refresh or a full colour change?"] },
+  { patterns: [/door|window|casing|trim/i],
+    responses: ["We do door and window installations, casings, and trim work. It makes a huge difference in your home's look and energy efficiency. Are you looking to replace or upgrade?"] },
+  { patterns: [/deck|fence|pergola|backyard|outdoor|patio/i],
+    responses: ["Outdoor projects are awesome! We build decks, fences, pergolas, and all kinds of outdoor living spaces. Saskatchewan summers deserve a great backyard. What are you envisioning?"] },
+  { patterns: [/commercial|office|business|retail|store/i],
+    responses: ["We do commercial work too! Office build-outs, retail spaces, business renovations. Same quality and attention to detail as our residential work. Tell me more about your project?"] },
+  { patterns: [/renovat|remodel|renovation|reno|redo|upgrade|improve|fix up/i],
+    responses: ["Renovations are our bread and butter! Whether it's one room or the whole house, we'll work with you to plan it out and make it happen. What space are you looking to transform?"] },
+  { patterns: [/how long|timeline|time|duration|when.*(start|finish|done|complete)/i],
+    responses: ["Great question! It depends on the scope — a bathroom reno is typically 1-2 weeks, kitchen 2-4 weeks, bigger projects vary. Brody always gives you an accurate timeline upfront during the free estimate. No surprises."] },
+  { patterns: [/warrant|guarantee/i],
+    responses: ["We stand behind our work 100%. Brody's goal is to have every client completely satisfied. If something isn't right, we make it right. That's the Reyes way."] },
+
+  // Catch-all with personality
+  { patterns: [/.*/],
+    responses: ["That's a good question! I want to make sure I give you the right answer though. For anything specific, Brody's the best person to talk to — you can call him at (306) 994-7144 or fill out the contact form. Is there anything else I can help with?",
+      "Hmm, I might not have the perfect answer for that one. But I know who does — Brody! Give him a ring at (306) 994-7144 and he'll sort you out. Anything else on your mind?",
+      "Interesting! I'm still learning, so for that one I'd say your best bet is reaching out to Brody directly at (306) 994-7144. He loves chatting with people. What else can I help with?"] }
+];
 
 function sendChat() {
   const input = document.getElementById('chatInput');
@@ -1295,20 +1357,26 @@ function sendChat() {
   messages.innerHTML += `<div class="chat-msg user">${msg}</div>`;
   input.value = '';
 
+  // Typing indicator
+  const typingId = 'typing-' + Date.now();
+  messages.innerHTML += `<div class="chat-msg bot" id="${typingId}" style="opacity:0.5;">Typing...</div>`;
+  messages.scrollTop = messages.scrollHeight;
+
+  const delay = 600 + Math.random() * 800;
   setTimeout(() => {
-    const lower = msg.toLowerCase();
-    let response = botResponses.default;
-    for (const [key, val] of Object.entries(botResponses)) {
-      if (key !== 'default' && lower.includes(key)) {
-        response = val;
+    let response = '';
+    for (const pattern of chatPatterns) {
+      const matched = pattern.patterns.some(p => p.test(msg));
+      if (matched) {
+        const opts = pattern.responses;
+        response = opts[Math.floor(Math.random() * opts.length)];
         break;
       }
     }
-    messages.innerHTML += `<div class="chat-msg bot">${response}</div>`;
+    const el = document.getElementById(typingId);
+    if (el) { el.style.opacity = '1'; el.textContent = response; }
     messages.scrollTop = messages.scrollHeight;
-  }, 800);
-
-  messages.scrollTop = messages.scrollHeight;
+  }, delay);
 }
 
 // ===== COUNTER ANIMATION =====
